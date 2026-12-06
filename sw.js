@@ -1,4 +1,4 @@
-const CACHE='shaghaf-v2';
+const CACHE='shaghaf-v3';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
   'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap'];
@@ -13,6 +13,12 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   if(u.hostname==='cxlfxpchepjihpwvpnfp.supabase.co'&&u.pathname.startsWith('/rest/')){
     e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));
+    return;
+  }
+  if(e.request.mode==='navigate'||e.request.destination==='document'){
+    e.respondWith(fetch(e.request).then(r=>{
+      const cl=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',cl));return r;
+    }).catch(()=>caches.match('./index.html')));
     return;
   }
   if(u.hostname.endsWith('gstatic.com')||u.hostname==='images.unsplash.com'||u.pathname.startsWith('/storage/')){
