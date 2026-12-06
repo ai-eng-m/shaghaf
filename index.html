@@ -289,8 +289,9 @@ function skeletons(){
   $('#grid').innerHTML=Array.from({length:6},()=>'<div class="sk"><div class="s1"></div><div class="s2"></div><div class="s3"></div></div>').join('');
 }
 function cats(){ return ['الكل',...new Set(products.map(p=>p.category).filter(Boolean))]; }
+const CAT_ICONS={'الكل':'✦','نسائي':'👗','رجالي':'👔','أطفال':'🧸','إلكترونيات':'📱','إكسسوارات':'💎','أحذية':'👟','المنزل':'🏠','طعام':'🍽️','كورسات':'🎓','عام':'✨'};
 function renderCats(){
-  $('#cats').innerHTML=cats().map(c=>`<button class="chip ${c===activeCat?'on':''}" data-cat="${esc(c)}">${c}</button>`).join('');
+  $('#cats').innerHTML=cats().map(c=>`<button class="chip ${c===activeCat?'on':''}" data-cat="${esc(c)}">${CAT_ICONS[c]||'✦'} ${c}</button>`).join('');
   [...document.querySelectorAll('.chip')].forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderCats();renderGrid();});
 }
 function visibleProducts(){
@@ -462,7 +463,7 @@ function openSellerPanel(){
     <div class="field"><label>القسم</label>
       <select id="pCat">
         <option>نسائي</option><option>رجالي</option><option>أطفال</option>
-        <option>إلكترونيات</option><option>إكسسوارات</option><option>أحذية</option><option>المنزل</option><option>عام</option>
+        <option>إلكترونيات</option><option>إكسسوارات</option><option>أحذية</option><option>المنزل</option><option>طعام</option><option>كورسات</option><option>عام</option>
       </select>
     </div>
     <div class="field"><label>وصف (اختياري)</label><textarea id="pDesc" placeholder="تفاصيل قصيرة عن المنتج"></textarea></div>
