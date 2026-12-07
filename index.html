@@ -21,7 +21,7 @@
 :root{
   --ink:#171512; --ink2:#4a463e; --bg:#faf7f1; --card:#ffffff;
   --gold:#b9902f; --gold2:#d4af37; --gold-soft:#f3e9d2;
-  --dark:#14120f; --line:#e9e2d4; --green:#0f2e25;
+  --dark:#10241c; --line:#e9e2d4; --green:#0f2e25;
   --shadow:0 10px 30px rgba(23,21,18,.08);
   --r:16px;
 }
@@ -33,7 +33,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .serif{font-family:'Amiri',serif}
 .hidden{display:none!important}
 
-header{position:sticky;top:0;z-index:50;background:rgba(20,18,15,.96);backdrop-filter:blur(12px);color:#f5efe2;padding:0 12px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:0 2px 20px rgba(0,0,0,.25);border-bottom:1px solid rgba(212,175,55,.28)}
+header{position:sticky;top:0;z-index:50;background:rgba(13,30,23,.96);backdrop-filter:blur(12px);color:#f5efe2;padding:0 12px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:0 2px 20px rgba(0,0,0,.25);border-bottom:1px solid rgba(212,175,55,.28)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:none}
 .brand-mark{width:38px;height:38px;border-radius:11px;overflow:hidden;flex:none}
 .brand-name{font-family:'Amiri',serif;font-size:27px;font-weight:700;line-height:1;background:linear-gradient(180deg,#eed891,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -43,16 +43,32 @@ header{position:sticky;top:0;z-index:50;background:rgba(20,18,15,.96);backdrop-f
 .hbtn:active{transform:scale(.93)}
 .hbtn svg{width:19px;height:19px}
 .cart-count{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--gold2);color:#171512;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.searchbar{display:none;padding:10px 14px;background:rgba(20,18,15,.96)}
+.searchbar{display:none;padding:10px 14px;background:rgba(13,30,23,.96)}
 .searchbar.open{display:block}
 .searchbar input{width:100%;padding:11px 18px;border-radius:24px;border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.08);color:#f5efe2;font-family:inherit;font-size:15px}
 .searchbar input::placeholder{color:#9c8f72}
 .searchbar input:focus{outline:none;border-color:var(--gold2)}
 
-.hero{position:relative;margin:14px;border-radius:24px;overflow:hidden;min-height:252px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 14px 36px rgba(23,21,18,.16)}
+.hero{position:relative;margin:14px;border-radius:24px;overflow:hidden;min-height:252px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 14px 36px rgba(13,30,23,.28);background:#0b1a14}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(600px 300px at 85% -10%, rgba(212,175,55,.26), transparent 60%),
+  radial-gradient(520px 280px at 8% 115%, rgba(46,125,90,.4), transparent 62%),
+  linear-gradient(160deg,#173e2f 0%,#102a20 45%,#0a1a13 100%)}
+.hero-bg::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 8l6 22 22 6-22 6-6 22-6-22-22-6 22-6z' fill='none' stroke='%23d4af37' stroke-opacity='.09'/%3E%3C/svg%3E");background-size:72px 72px}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(55px);pointer-events:none}
+.hero-orb.o1{width:220px;height:220px;background:rgba(212,175,55,.16);top:-70px;left:8%}
+.hero-orb.o2{width:260px;height:260px;background:rgba(23,90,64,.45);bottom:-110px;right:-60px}
+.hero-floats{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-floats span{position:absolute;width:52px;height:52px;border-radius:16px;background:rgba(245,239,226,.08);border:1px solid rgba(232,201,106,.35);display:grid;place-items:center;font-size:24px;animation:float 5s ease-in-out infinite}
+.hero-floats span:nth-child(1){top:16%;left:7%}
+.hero-floats span:nth-child(2){top:58%;left:16%;animation-delay:.8s}
+.hero-floats span:nth-child(3){top:20%;left:32%;animation-delay:1.6s}
+.hero-floats span:nth-child(4){top:62%;left:42%;animation-delay:2.4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:640px){.hero-floats span{width:40px;height:40px;font-size:18px;border-radius:13px}.hero-floats span:nth-child(3),.hero-floats span:nth-child(4){display:none}}
 .hero::before{content:"";position:absolute;inset:12px;border:1px solid rgba(232,201,106,.5);border-radius:16px;z-index:2;pointer-events:none}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(15deg,rgba(10,8,6,.88) 20%,rgba(10,8,6,.25) 65%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(15deg,rgba(6,14,10,.6) 15%,rgba(6,14,10,.15) 55%,transparent)}
 .hero-inner{position:relative;z-index:2;padding:26px 22px;width:100%}
 .hero-kicker{display:inline-block;font-size:11.5px;letter-spacing:2px;font-weight:700;color:#0f0d0a;background:linear-gradient(90deg,#e8c96a,#c9a227);padding:5px 14px;border-radius:20px;margin-bottom:12px}
 .hero h1{font-family:'Amiri',serif;font-size:34px;line-height:1.25;margin-bottom:8px;text-shadow:0 2px 16px rgba(0,0,0,.5)}
@@ -208,7 +224,9 @@ footer p{font-size:12px}
 <div class="searchbar" id="searchbar"><input id="searchInput" placeholder="ابحث عن منتج… مثال: ساعة، حقيبة، نظارة"></div>
 
 <section class="hero">
-  <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&q=70" alt="" loading="eager">
+  <div class="hero-bg"></div>
+  <span class="hero-orb o1"></span><span class="hero-orb o2"></span>
+  <div class="hero-floats"><span>👗</span><span>🍽️</span><span>🎓</span><span>📱</span></div>
   <div class="hero-inner">
     <span class="hero-kicker">توصيل لكل مناطق غزة</span>
     <h1>أناقة تليق بذوقك</h1>
