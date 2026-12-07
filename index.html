@@ -471,6 +471,11 @@ function openSellerPanel(){
     <div style="height:22px"></div>
     <h3 style="font-size:18px">${isOwner?'كل المنتجات':'منتجاتي المعروضة'}</h3>
     <div id="adminList"></div>
+    <div style="height:22px"></div>
+    <h3 style="font-size:18px">تغيير كلمة المرور</h3>
+    <div class="field"><label>كلمة المرور الجديدة</label><input id="pwNew" type="password" placeholder="٦ أحرف على الأقل" autocomplete="new-password"></div>
+    <button class="btn-gold" id="pwBtn">حفظ كلمة المرور</button>
+    <div style="height:14px"></div>
     <button class="logout" id="logoutBtn">تسجيل الخروج</button>`;
   openModal();
   let imgBlob=null;
@@ -483,6 +488,17 @@ function openSellerPanel(){
   };
   renderSellerList();
   $('#logoutBtn').onclick=async()=>{await sb.auth.signOut();session=null;await refreshAuth();closeModal();toast('تم تسجيل الخروج');};
+  $('#pwBtn').onclick=async()=>{
+    const v=$('#pwNew').value;
+    if(v.length<6){toast('كلمة المرور ٦ أحرف على الأقل');return;}
+    const btn=$('#pwBtn');btn.disabled=true;btn.textContent='جارٍ الحفظ…';
+    try{
+      const {error}=await sb.auth.updateUser({password:v});
+      if(error)throw error;
+      $('#pwNew').value='';toast('تم تغيير كلمة المرور ✓');
+    }catch(e){toast('تعذر تغيير كلمة المرور، جرّب مجدداً');}
+    btn.disabled=false;btn.textContent='حفظ كلمة المرور';
+  };
   $('#publishBtn').onclick=async()=>{
     const name=$('#pName').value.trim(),price=parseFloat($('#pPrice').value),cat=$('#pCat').value,desc=$('#pDesc').value.trim();
     if(!name||!(price>=0)){toast('أدخل الاسم والسعر');return;}
