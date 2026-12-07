@@ -278,7 +278,7 @@ const SUPA_URL='https://cxlfxpchepjihpwvpnfp.supabase.co';
 const SUPA_KEY='sb_publishable_a9g9uG_nt5zH7RVYG0mIkQ_rYQzMspj';
 const WA_NUMBER='972599921333';
 let sb=null;
-try{ if(window.supabase) sb=supabase.createClient(SUPA_URL,SUPA_KEY); }catch(e){ sb=null; }
+try{ if(window.supabase) sb=supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'shaghaf-auth'}}); }catch(e){ sb=null; }
 
 let products=[], reviews=[], cart=JSON.parse(localStorage.getItem('shaghaf_cart')||'[]');
 let activeCat='الكل', query='', session=null, isOwner=false;
@@ -308,13 +308,24 @@ async function loadAll(){
   }catch(e){
     try{
       const {data:{session:s0}}=await sb.auth.getSession();
-      if(s0)await sb.auth.signOut();
-      const [{data:ps2},{data:rs2}]=await Promise.all([
+      if(s0){
+        const {data:ref,error:re}=await sb.auth.refreshSession();
+        if(re||!ref||!ref.session){
+          await sb.auth.signOut();
+        }
+      }
+      const [{data:ps2,error:e3},{data:rs2}]=await Promise.all([
         sb.from('products').select('*').order('created_at',{ascending:false}),
         sb.from('reviews').select('*').order('created_at',{ascending:false})
       ]);
+      if(e3)throw e3;
       products=ps2||[]; reviews=rs2||[];
-    }catch(_){ products=[]; }
+    }catch(_){
+      products=[]; reviews=[];
+      $('#grid').innerHTML=`<div class="empty"><div class="big">الاتصال بطيء</div><div>تحقق من الإنترنت ثم حدّث الصفحة</div></div>`;
+      $('#cats').innerHTML='';
+      return;
+    }
   }
   renderCats(); renderGrid();
 }
@@ -641,7 +652,11 @@ function compressImage(file){
 let toastT;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
 updateBadge();loadAll();refreshAuth();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('./sw.js').then(r=>{if(r)r.update();}).catch(()=>{});
+  if(hadController){let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload();});}
+}
 </script>
 </body>
 </html>
