@@ -1,4 +1,4 @@
-const CACHE='shaghaf-v5';
+const CACHE='shaghaf-v6';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
   'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap'];
