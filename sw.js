@@ -1,9 +1,14 @@
-const CACHE='shaghaf-v7';
+const CACHE='shaghaf-v8';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
   'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap'];
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
+  self.skipWaiting();
+  e.waitUntil((async()=>{
+    const c=await caches.open(CACHE);
+    try{await c.addAll(['./','./index.html','./manifest.webmanifest','./icon.svg']);}catch(_){}
+    await Promise.allSettled(SHELL.slice(4).map(u=>c.add(u)));
+  })());
 });
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('shaghaf-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
